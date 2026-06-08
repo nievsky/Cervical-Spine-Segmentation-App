@@ -77,6 +77,7 @@ python convert_data_folds.py
 python train.py --dry-run
 python train.py
 python evaluate_pipeline.py
+python app.py
 ```
 
 ### Pretrained Evaluation-Only Mode
@@ -84,6 +85,14 @@ python evaluate_pipeline.py
 ```powershell
 python evaluate_pipeline.py --model models\best.pt
 ```
+
+### Desktop GUI Mode
+
+```powershell
+python app.py
+```
+
+The GUI supports selecting a model checkpoint, loading a raw X-ray, zooming the input/output views, and optionally loading the matching YOLO `.txt` label file to overlay ground-truth contours and calculate per-class Dice/IoU for testing.
 
 Key output files:
 
@@ -471,7 +480,48 @@ The main remaining limitation is anatomical sequence awareness. YOLOv11-seg can 
 
 ---
 
-## 8. Additional Resources
+## 8. Desktop GUI Application
+
+The repository includes a lightweight desktop interface in `app.py` for interactive demonstration and local testing. It uses Python's standard `tkinter` and `ttk` widgets, Pillow for image display, OpenCV for mask rasterization, and Ultralytics YOLO for inference.
+
+Launch command:
+
+```powershell
+python app.py
+```
+
+The GUI starts with the default fine-tuned checkpoint:
+
+```text
+models/best.pt
+```
+
+Main controls:
+
+| Control | Purpose |
+|---|---|
+| `Load Model` | Select a different YOLO `.pt` checkpoint from the filesystem. If an X-ray is already loaded, the app reruns inference with the newly selected model. |
+| `Load X-Ray` | Select a `.png`, `.jpg`, or `.jpeg` cervical spine radiograph and immediately run segmentation. |
+| `Load Label` | Select a matching YOLO segmentation `.txt` file for testing against ground truth. |
+| `Zoom Input` | Open the raw X-ray in a scrollable zoom window. |
+| `Zoom Output` | Open the prediction overlay in a scrollable zoom window. |
+
+Recommended testing workflow:
+
+1. Run `python app.py`.
+2. Confirm the selected model path in the top panel, or click `Load Model` and choose another `.pt` checkpoint.
+3. Click `Load X-Ray` and select a radiograph from `dataset/images/val/` or another local image folder.
+4. Inspect the model overlay in the output panel.
+5. Click `Load Label` and select the matching label file from `dataset/labels/val/` when ground-truth testing is needed.
+6. Use `Zoom Input` or `Zoom Output` to inspect fine vertebral boundaries.
+
+When a label is loaded, prediction masks are shown as colored translucent C2-C7 regions, while ground truth is drawn as a white contour. The metrics table then reports per-class Dice and IoU for C2, C3, C4, C5, C6, and C7. Without a label file, the Dice and IoU fields remain blank and the table still reports detected mask counts.
+
+This GUI is intentionally a minimal inspection tool. The production quantitative audit remains `evaluate_pipeline.py`, because that script processes the full validation fold and writes reproducible CSV results.
+
+---
+
+## 9. Additional Resources
 
 Core project references:
 
@@ -498,3 +548,4 @@ Repository scripts:
 | `convert_data_folds.py` | Converts CSXA PNG/JSON annotations into deterministic YOLOv11-seg train/validation folders. |
 | `train.py` | Fine-tunes `yolo11s-seg.pt` with CUDA checks, early stopping, and overfitting guardrails. |
 | `evaluate_pipeline.py` | Runs validation inference, rasterizes predictions and ground truth, computes MONAI Dice/IoU, and saves error overlays. |
+| `app.py` | Launches the tkinter desktop GUI for selecting a model, loading an X-ray, zooming outputs, and optionally testing against YOLO label files. |
