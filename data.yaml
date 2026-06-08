@@ -1,0 +1,12 @@
+path: .
+train: dataset/images/train
+val: dataset/images/val
+
+nc: 6
+names:
+  0: C2
+  1: C3
+  2: C4
+  3: C5
+  4: C6
+  5: C7

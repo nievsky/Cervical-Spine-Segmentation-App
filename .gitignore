@@ -1,0 +1,82 @@
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Local Python environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+conda-meta/
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs and experiment trackers
+*.log
+wandb/
+mlruns/
+tensorboard/
+events.out.tfevents.*
+
+# Raw CSXA data and generated YOLO splits
+dataset/dataset-PNG/
+dataset/dataset-JSON/
+dataset/datasets-PNG/
+dataset/datasets-JSON/
+dataset/images/
+dataset/labels/
+dataset/*.xlsx
+dataset/**/*.cache
+*.cache
+
+# Generated evaluation overlays and ad hoc smoke outputs
+error_analysis_plots/
+error_analysis_plots_smoke/
+evaluation_results.csv
+evaluation_results_smoke.csv
+imgs/validation_predictions_batch0.jpg
+
+# Ultralytics training/evaluation output directories.
+# Keep the final cohort-comparison CSVs because README.md references them.
+runs/*
+!runs/evaluation/
+runs/evaluation/*
+!runs/evaluation/heqv_rp_multi_10000_fold_0_train/
+runs/evaluation/heqv_rp_multi_10000_fold_0_train/*
+!runs/evaluation/heqv_rp_multi_10000_fold_0_train/Atlas-heqv-rp-multi-10000-fold-0-train_yolo11s_seg.csv
+!runs/evaluation/heqv_rp_multi_10000_fold_0_train/Atlas-heqv-rp-multi-10000-fold-0-train_yolo11s_seg_minus_reference.csv
+
+# Model weights.
+# Base/downloaded checkpoints stay local; the fine-tuned report checkpoint is kept.
+*.pt
+!models/
+!models/best.pt
+
+# Common local database and binary data dumps
+*.db
+*.sqlite
+*.sqlite3
+*.mdb
+*.accdb
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.npy
+*.npz
