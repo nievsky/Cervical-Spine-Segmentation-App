@@ -33,13 +33,15 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
 Install project libraries:
 
 ```powershell
-pip install ultralytics opencv-python monai pyyaml
+pip install -r requirements.txt
 ```
 
-Optional progress bar package:
+The `requirements.txt` file intentionally does not pin the CUDA PyTorch wheel. Install PyTorch first with the command matching your local CUDA backend, then install the project libraries.
+
+Manual equivalent:
 
 ```powershell
-pip install tqdm
+pip install ultralytics opencv-python monai pillow pyyaml tqdm
 ```
 
 The evaluation script falls back to Ultralytics' bundled progress wrapper when standalone `tqdm` is unavailable.
@@ -68,6 +70,36 @@ dataset/
   labels/
     train/
     val/
+```
+
+### Repository Structure & Git Policy
+
+The GitHub repository tracks the runnable source code, fold CSV definitions, report figures, final checkpoint, and comparison result tables. Raw medical images, expert JSON annotations, generated YOLO splits, training-run artifacts, caches, archives, and scratch weights are ignored by `.gitignore`.
+
+See the full structure note:
+
+```text
+docs/PROJECT_STRUCTURE.md
+```
+
+Tracked model/report artifacts:
+
+```text
+models/best.pt
+imgs/
+runs/evaluation/heqv_rp_multi_10000_fold_0_train/
+```
+
+Ignored local-only artifacts:
+
+```text
+dataset/datasets-PNG/
+dataset/datasets-JSON/
+dataset/images/
+dataset/labels/
+runs/segment/
+error_analysis_plots/
+yolo11s-seg.pt
 ```
 
 ### Full Pipeline Commands
@@ -101,6 +133,7 @@ models/best.pt
 runs/segment/cervical_yolo11s_seg_finetune/results.png
 evaluation_results.csv
 error_analysis_plots/
+runs/evaluation/heqv_rp_multi_10000_fold_0_train/
 ```
 
 ---

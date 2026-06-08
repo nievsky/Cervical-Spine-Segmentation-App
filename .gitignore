@@ -32,6 +32,13 @@ mlruns/
 tensorboard/
 events.out.tfevents.*
 
+# Temporary local output folders
+tmp/
+temp/
+artifacts/
+outputs/
+exports/
+
 # Raw CSXA data and generated YOLO splits
 dataset/dataset-PNG/
 dataset/dataset-JSON/
@@ -42,6 +49,21 @@ dataset/labels/
 dataset/*.xlsx
 dataset/**/*.cache
 *.cache
+
+# Medical image data and raw archives should not be pushed
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+*.nrrd
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
 
 # Generated evaluation overlays and ad hoc smoke outputs
 error_analysis_plots/
@@ -65,6 +87,14 @@ runs/evaluation/heqv_rp_multi_10000_fold_0_train/*
 *.pt
 !models/
 !models/best.pt
+
+# Exported deployment formats stay local unless explicitly reviewed.
+*.onnx
+*.engine
+*.torchscript
+*.mlpackage
+*.tflite
+*.pb
 
 # Common local database and binary data dumps
 *.db

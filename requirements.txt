@@ -1,0 +1,12 @@
+# Install CUDA-enabled PyTorch separately using the selector at:
+# https://pytorch.org/get-started/locally/
+#
+# Example for CUDA 12.6:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
+
+ultralytics
+opencv-python
+monai
+pillow
+pyyaml
+tqdm
